@@ -13,8 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Love Lock",
-  description: "Love Lock web application",
+  title: {
+    default: "Love Lock",
+    template: "%s | Love Lock",
+  },
+  description: "Love Lock dating app — vendor portal",
 };
 
 export default function RootLayout({
@@ -25,9 +28,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full bg-ll-bg text-ll-text antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col bg-ll-bg text-ll-text">
+        {children}
+      </body>
     </html>
   );
 }

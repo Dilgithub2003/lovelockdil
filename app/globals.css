@@ -1,26 +1,24 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
+  --color-ll-primary: #ff69b4;
+  --color-ll-input: #393336;
+  --color-ll-label: #ffb1c7;
+  --color-ll-bg: #161214;
+  --color-ll-card: #211d1f;
+  --color-ll-card-elevated: #2a2528;
+  --color-ll-revenue: #3d1f2e;
+  --color-ll-text: #ffffff;
+  --color-ll-text-muted: #a1a1aa;
+  --color-ll-nav-muted: #71717a;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
+  min-height: 100%;
+  background-color: var(--color-ll-bg);
+  color: var(--color-ll-text);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
