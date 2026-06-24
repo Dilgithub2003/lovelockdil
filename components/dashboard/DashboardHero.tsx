@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { REVENUE_INSIGHT } from "@/lib/constants/dashboard";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 import { primaryButtonClassName } from "@/components/ui/Button";
 
 function PlusIcon() {
@@ -22,7 +23,7 @@ export function DashboardHero() {
       <div className="flex flex-col rounded-2xl bg-ll-card p-6 md:p-8">
         <h2 className="text-2xl font-semibold text-white md:text-3xl">Add new product</h2>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/dashboard/products/new" className={`${primaryButtonClassName} gap-2`}>
+          <Link href={SELLER_ROUTES.productsNew} className={`${primaryButtonClassName} gap-2`}>
             <PlusIcon />
             Add New Product
           </Link>

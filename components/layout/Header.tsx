@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { primaryButtonClassName } from "@/components/ui/Button";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 type HeaderProps = {
   actionLabel?: string;
@@ -11,7 +12,7 @@ type HeaderProps = {
 
 export function Header({
   actionLabel = "Already have account",
-  actionHref = "/login",
+  actionHref = SELLER_ROUTES.login,
   children,
 }: HeaderProps) {
   return (

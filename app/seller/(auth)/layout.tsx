@@ -1,6 +1,6 @@
 import { VendorChrome } from "@/components/layout/VendorChrome";
 
-export default function VendorLayout({
+export default function SellerAuthLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;

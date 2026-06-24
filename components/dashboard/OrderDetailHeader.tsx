@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 type OrderDetailHeaderProps = {
   displayId: string;
@@ -17,7 +18,7 @@ export function OrderDetailHeader({ displayId }: OrderDetailHeaderProps) {
     <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
       <div className="flex items-start gap-4">
         <Link
-          href="/dashboard/sales"
+          href={SELLER_ROUTES.sales}
           className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ll-card text-ll-nav-muted transition-colors hover:text-white"
           aria-label="Back to order management"
         >

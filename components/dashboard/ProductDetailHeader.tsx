@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 type ProductDetailHeaderProps = {
   title: string;
@@ -36,7 +37,7 @@ export function ProductDetailHeader({
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-4">
         <Link
-          href="/dashboard"
+          href={SELLER_ROUTES.home}
           className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ll-card text-ll-nav-muted transition-colors hover:text-white"
           aria-label="Back to dashboard"
         >

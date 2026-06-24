@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import type { ResetPasswordFormData } from "@/lib/types/auth";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 const initialFormData: ResetPasswordFormData = {
   password: "",
@@ -43,7 +44,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
 
     // TODO: connect to reset password API
     console.log("Reset password submitted:", { token, password: formData.password });
-    router.push("/login");
+    router.push(SELLER_ROUTES.login);
   }
 
   if (!token) {
@@ -53,7 +54,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           This password reset link is invalid or has expired.
         </p>
         <Link
-          href="/forgot-password"
+          href={SELLER_ROUTES.forgotPassword}
           className="text-sm text-ll-label transition-opacity hover:opacity-80"
         >
           Request a new link
@@ -103,7 +104,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
 
         <p className="text-center text-sm text-ll-text-muted">
           <Link
-            href="/login"
+            href={SELLER_ROUTES.login}
             className="text-ll-label transition-opacity hover:opacity-80"
           >
             Back to login

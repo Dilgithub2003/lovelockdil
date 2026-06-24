@@ -8,6 +8,7 @@ import {
   DESTINATION_ACCOUNTS,
   WITHDRAW_PRESETS,
 } from "@/lib/constants/withdraw";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 import type { WithdrawPreset } from "@/lib/types/withdraw";
 
 function BackIcon() {
@@ -141,7 +142,7 @@ export function WithdrawPage() {
     <div className="flex flex-col gap-8">
       <div className="flex items-center gap-4">
         <Link
-          href="/dashboard/transactions"
+          href={SELLER_ROUTES.transactions}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ll-card text-ll-nav-muted transition-colors hover:text-white"
           aria-label="Back to The Vault"
         >

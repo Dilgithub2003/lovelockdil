@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
 import { IconInput, MailIcon } from "@/components/ui/IconInput";
 import type { ForgotPasswordFormData } from "@/lib/types/auth";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 const initialFormData: ForgotPasswordFormData = {
   email: "",
@@ -32,7 +33,7 @@ export function ForgotPasswordForm() {
           verification link to reset your password.
         </p>
         <Link
-          href="/login"
+          href={SELLER_ROUTES.login}
           className="text-sm text-ll-label transition-opacity hover:opacity-80"
         >
           Back to login
@@ -67,7 +68,7 @@ export function ForgotPasswordForm() {
         <p className="text-center text-sm text-ll-text-muted">
           Remember your password?{" "}
           <Link
-            href="/login"
+            href={SELLER_ROUTES.login}
             className="text-ll-label transition-opacity hover:opacity-80"
           >
             Back to login

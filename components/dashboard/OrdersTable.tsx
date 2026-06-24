@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Order } from "@/lib/types/orders";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 import {
   ORDER_PRODUCT_TYPE_LABELS,
   ORDER_STATE_LABELS,
@@ -81,7 +82,7 @@ export function OrdersTable({
                 <tr key={order.id} className="transition-colors hover:bg-white/[0.02]">
                   <td className="px-6 py-4">
                     <Link
-                      href={`/dashboard/sales/${order.id}`}
+                      href={SELLER_ROUTES.sale(order.id)}
                       className="flex items-center gap-3"
                     >
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ll-card-elevated text-xs font-semibold text-ll-primary">
@@ -95,14 +96,14 @@ export function OrdersTable({
                   </td>
                   <td className="px-4 py-4">
                     <Link
-                      href={`/dashboard/sales/${order.id}`}
+                      href={SELLER_ROUTES.sale(order.id)}
                       className="block text-sm text-ll-text-muted"
                     >
                       {formatDate(order.date)}
                     </Link>
                   </td>
                   <td className="px-4 py-4">
-                    <Link href={`/dashboard/sales/${order.id}`} className="block">
+                    <Link href={SELLER_ROUTES.sale(order.id)} className="block">
                       <p className="font-medium text-white">{order.productName}</p>
                       <p className="mt-0.5 text-[10px] tracking-widest text-ll-label uppercase">
                         {order.sku} · {ORDER_PRODUCT_TYPE_LABELS[order.productType]}
@@ -110,7 +111,7 @@ export function OrdersTable({
                     </Link>
                   </td>
                   <td className="px-4 py-4">
-                    <Link href={`/dashboard/sales/${order.id}`} className="inline-flex">
+                    <Link href={SELLER_ROUTES.sale(order.id)} className="inline-flex">
                       <span className="inline-flex rounded-full border border-white/20 px-3 py-1 text-[10px] font-semibold tracking-widest text-white uppercase">
                         {ORDER_STATE_LABELS[order.state]}
                       </span>
@@ -118,7 +119,7 @@ export function OrdersTable({
                   </td>
                   <td className="px-6 py-4 text-right">
                     <Link
-                      href={`/dashboard/sales/${order.id}`}
+                      href={SELLER_ROUTES.sale(order.id)}
                       className="text-sm font-semibold text-white"
                     >
                       {formatCurrency(order.amount)}

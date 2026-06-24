@@ -1,6 +1,6 @@
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 
-export default function DashboardLayout({
+export default function SellerPortalLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;

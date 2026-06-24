@@ -1,9 +1,10 @@
 import type { DashboardActivity, DashboardProduct } from "@/lib/types/dashboard";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 export const DASHBOARD_NAV = [
-  { label: "Home", href: "/dashboard" },
-  { label: "Sales", href: "/dashboard/sales" },
-  { label: "Transactions", href: "/dashboard/transactions" },
+  { label: "Home", href: SELLER_ROUTES.home },
+  { label: "Sales", href: SELLER_ROUTES.sales },
+  { label: "Transactions", href: SELLER_ROUTES.transactions },
 ] as const;
 
 export const PRODUCT_FILTERS = [

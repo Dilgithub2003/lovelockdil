@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
 import { IconInput, LockIcon, MailIcon } from "@/components/ui/IconInput";
 import type { VendorLoginFormData } from "@/lib/types/vendor";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 const initialFormData: VendorLoginFormData = {
   email: "",
@@ -50,7 +51,7 @@ export function VendorLoginForm() {
             Password
           </label>
           <Link
-            href="/forgot-password"
+            href={SELLER_ROUTES.forgotPassword}
             className="text-xs font-medium tracking-wider text-ll-text-muted uppercase transition-opacity hover:opacity-80"
           >
             Forgot password?
@@ -77,7 +78,7 @@ export function VendorLoginForm() {
         <p className="text-center text-sm text-ll-text-muted">
           Need an account?{" "}
           <Link
-            href="/register"
+            href={SELLER_ROUTES.register}
             className="text-ll-label transition-opacity hover:opacity-80"
           >
             Register your business

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { DashboardProduct } from "@/lib/types/dashboard";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 type ProductCardProps = {
   product: DashboardProduct;
@@ -47,7 +48,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link
-      href={`/dashboard/products/${product.id}`}
+      href={SELLER_ROUTES.product(product.id)}
       className="block overflow-hidden rounded-2xl bg-ll-card transition-opacity hover:opacity-95"
     >
       <article>

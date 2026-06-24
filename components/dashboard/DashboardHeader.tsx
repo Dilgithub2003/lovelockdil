@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DASHBOARD_NAV, DASHBOARD_USER } from "@/lib/constants/dashboard";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 function BellIcon() {
   return (
@@ -29,7 +30,7 @@ export function DashboardHeader() {
   return (
     <header className="border-b border-white/10 px-6 py-4 md:px-10">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
-        <Link href="/dashboard" className="flex shrink-0 items-center gap-3">
+        <Link href={SELLER_ROUTES.home} className="flex shrink-0 items-center gap-3">
           <Image
             src="/love-lock-logo-.png"
             alt="Love Lock"
@@ -45,19 +46,19 @@ export function DashboardHeader() {
         <nav className="hidden items-center gap-8 md:flex">
           {DASHBOARD_NAV.map((item) => {
             let isActive = pathname === item.href;
-            if (item.href === "/dashboard") {
+            if (item.href === SELLER_ROUTES.home) {
               isActive =
-                pathname === "/dashboard" ||
-                pathname.startsWith("/dashboard/products") ||
-                pathname.startsWith("/dashboard/profile");
-            } else if (item.href === "/dashboard/sales") {
+                pathname === SELLER_ROUTES.home ||
+                pathname.startsWith("/seller/products") ||
+                pathname.startsWith("/seller/profile");
+            } else if (item.href === SELLER_ROUTES.sales) {
               isActive =
-                pathname === "/dashboard/sales" ||
-                pathname.startsWith("/dashboard/sales/");
-            } else if (item.href === "/dashboard/transactions") {
+                pathname === SELLER_ROUTES.sales ||
+                pathname.startsWith("/seller/sales/");
+            } else if (item.href === SELLER_ROUTES.transactions) {
               isActive =
-                pathname === "/dashboard/transactions" ||
-                pathname.startsWith("/dashboard/transactions/");
+                pathname === SELLER_ROUTES.transactions ||
+                pathname.startsWith("/seller/transactions/");
             }
             return (
               <Link
@@ -80,7 +81,7 @@ export function DashboardHeader() {
           <button type="button" className="text-ll-nav-muted transition-colors hover:text-white" aria-label="Settings">
             <SettingsIcon />
           </button>
-          <Link href="/dashboard/profile" className="flex items-center gap-3 transition-opacity hover:opacity-90">
+          <Link href={SELLER_ROUTES.profile} className="flex items-center gap-3 transition-opacity hover:opacity-90">
             <div className="hidden text-right sm:block">
               <p className="text-sm font-medium text-white">{DASHBOARD_USER.name}</p>
               <p className="text-[10px] tracking-widest text-ll-nav-muted uppercase">{DASHBOARD_USER.role}</p>

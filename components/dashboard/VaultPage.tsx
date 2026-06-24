@@ -15,6 +15,7 @@ import {
   VAULT_TRANSACTIONS,
 } from "@/lib/constants/transactions";
 import type { TransactionFilter } from "@/lib/types/transactions";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 function WithdrawIcon() {
   return (
@@ -106,7 +107,7 @@ export function VaultPage() {
             Export CSV
           </button>
           <Link
-            href="/dashboard/transactions/withdraw"
+            href={SELLER_ROUTES.withdraw}
             className="inline-flex items-center justify-center gap-2 rounded-full border border-ll-primary bg-ll-primary px-5 py-2.5 text-sm font-semibold tracking-wide text-ll-bg uppercase transition-opacity hover:opacity-90"
           >
             <WithdrawIcon />

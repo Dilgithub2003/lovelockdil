@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DASHBOARD_ACTIVITIES } from "@/lib/constants/dashboard";
+import { SELLER_ROUTES } from "@/lib/constants/seller-routes";
 
 function CartIcon() {
   return (
@@ -32,7 +33,7 @@ export function RecentActivity() {
     <section className="rounded-2xl bg-ll-card p-6 md:p-8">
       <div className="mb-6 flex items-center justify-between gap-4">
         <h2 className="text-xl font-semibold text-white">Recent Activity</h2>
-        <Link href="/dashboard/history" className="text-xs font-medium tracking-wide text-ll-primary uppercase transition-opacity hover:opacity-80">
+        <Link href={SELLER_ROUTES.sales} className="text-xs font-medium tracking-wide text-ll-primary uppercase transition-opacity hover:opacity-80">
           View History
         </Link>
       </div>
