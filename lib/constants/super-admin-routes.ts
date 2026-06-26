@@ -4,6 +4,9 @@ export const SUPER_ADMIN_ROUTES = {
   users: "/super-admin/users",
   usersNew: "/super-admin/users/new",
   transactions: "/super-admin/transactions",
+  orders: "/super-admin/orders",
+  products: "/super-admin/products",
+  social: "/super-admin/social",
   vendors: "/super-admin/vendors",
   settings: "/super-admin/settings",
 } as const;
@@ -22,4 +25,12 @@ export function superAdminVendorProductsRoute(vendorId: string) {
 
 export function superAdminVendorProductRoute(vendorId: string, productId: string) {
   return `${SUPER_ADMIN_ROUTES.vendors}/${vendorId}/products/${productId}`;
+}
+
+export function superAdminOrderRoute(id: string) {
+  return `${SUPER_ADMIN_ROUTES.orders}/${id}`;
+}
+
+export function superAdminSocialPostRoute(id: string) {
+  return `${SUPER_ADMIN_ROUTES.social}/${id}`;
 }

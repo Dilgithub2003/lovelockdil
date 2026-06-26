@@ -194,10 +194,12 @@ export function VendorProductsPanel({
             ) : (
               paginatedProducts.map((product) => {
                 const displayStatus = getDisplayStatus(product);
+                const productHref = superAdminVendorProductRoute(vendorId, product.id);
+
                 return (
                   <tr key={product.id} className="transition-colors hover:bg-white/[0.02]">
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
+                      <Link href={productHref} className="flex items-center gap-3">
                         <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-ll-card-elevated">
                           <Image src={product.image} alt="" fill className="object-cover" sizes="44px" />
                         </div>
@@ -205,19 +207,23 @@ export function VendorProductsPanel({
                           <p className="font-medium text-white">{product.name}</p>
                           <p className="text-xs text-ll-text-muted">{product.categoryLabel}</p>
                         </div>
-                      </div>
+                      </Link>
                     </td>
                     <td className="px-4 py-4">
-                      <span className="inline-flex items-center gap-2 text-sm capitalize">
+                      <Link href={productHref} className="inline-flex items-center gap-2 text-sm capitalize">
                         <span className={`h-1.5 w-1.5 rounded-full ${displayStatus === "visible" ? "bg-ll-primary" : "bg-ll-nav-muted"}`} />
                         <span className="text-white">{displayStatus}</span>
-                      </span>
+                      </Link>
                     </td>
-                    <td className="px-4 py-4 text-sm text-ll-text-muted">{formatCreatedDate(product.createdAt)}</td>
+                    <td className="px-4 py-4">
+                      <Link href={productHref} className="text-sm text-ll-text-muted">
+                        {formatCreatedDate(product.createdAt)}
+                      </Link>
+                    </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-end gap-2">
                         <Link
-                          href={superAdminVendorProductRoute(vendorId, product.id)}
+                          href={productHref}
                           className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ll-nav-muted transition-colors hover:bg-white/5 hover:text-white"
                           aria-label={`View ${product.name}`}
                         >

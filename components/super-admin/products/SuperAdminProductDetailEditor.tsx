@@ -36,7 +36,6 @@ export function SuperAdminProductDetailEditor({
   if (!foundProduct) notFound();
 
   const product = foundProduct;
-
   const productType = categoryToSuperAdminProductType(product.category);
   const initial = useMemo(() => getInitialSuperAdminFormForProduct(product), [product]);
 

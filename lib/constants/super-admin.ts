@@ -1,6 +1,8 @@
 import { SUPER_ADMIN_ROUTES } from "@/lib/constants/super-admin-routes";
 
 export const SUPER_ADMIN_NAV = [
+  { id: "home", label: "Home", href: SUPER_ADMIN_ROUTES.home, icon: "home" },
+
   { id: "users", label: "Users", href: SUPER_ADMIN_ROUTES.users, icon: "users" },
   {
     id: "transactions",
@@ -9,7 +11,8 @@ export const SUPER_ADMIN_NAV = [
     icon: "transactions",
   },
   { id: "vendors", label: "Vendors", href: SUPER_ADMIN_ROUTES.vendors, icon: "vendors" },
-  { id: "home", label: "Home", href: SUPER_ADMIN_ROUTES.home, icon: "home" },
+  { id: "products", label: "Product", href: SUPER_ADMIN_ROUTES.products, icon: "product" },
+  { id: "social", label: "Social", href: SUPER_ADMIN_ROUTES.social, icon: "social" },
   { id: "settings", label: "Settings", href: SUPER_ADMIN_ROUTES.settings, icon: "settings" },
 ] as const;
 
@@ -85,9 +88,9 @@ export const SUPER_ADMIN_ACTIVITIES = [
 export const SUPER_ADMIN_QUICK_ACTIONS = [
   { id: "manage-users", label: "Manage Users", icon: "users", href: SUPER_ADMIN_ROUTES.users },
   { id: "tx-logs", label: "TX Logs", icon: "logs", href: SUPER_ADMIN_ROUTES.transactions },
-  { id: "review-posts", label: "Review Posts", icon: "posts", href: SUPER_ADMIN_ROUTES.home },
-  { id: "product", label: "Product", icon: "product", href: SUPER_ADMIN_ROUTES.vendors },
-  { id: "orders", label: "Orders", icon: "orders", href: SUPER_ADMIN_ROUTES.home },
+  { id: "review-posts", label: "Review Posts", icon: "posts", href: SUPER_ADMIN_ROUTES.social },
+  { id: "product", label: "Product", icon: "product", href: SUPER_ADMIN_ROUTES.products },
+  { id: "orders", label: "Orders", icon: "orders", href: SUPER_ADMIN_ROUTES.orders },
 ] as const;
 
 export const SUPER_ADMIN_SERVER_HEALTH = {
