@@ -17,12 +17,6 @@ const nextConfig: NextConfig = {
         destination: "/seller/reset-password",
         permanent: true,
       },
-      { source: "/vender-admin", destination: "/super-admin", permanent: true },
-      {
-        source: "/vender-admin/:path*",
-        destination: "/super-admin/:path*",
-        permanent: true,
-      },
     ];
   },
 };
